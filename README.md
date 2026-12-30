@@ -3,6 +3,8 @@
 Converts Rocksmith 2014 songs between PC (`*_p.psarc`) and Mac (`*_m.psarc`), both ways.
 Your original files are never changed.
 
+Based on [rocksmithconvert](https://github.com/glebb/rocksmithconvert) by [glebb](https://github.com/glebb).
+
 ![The window with a folder of songs added, ready to convert to Mac](docs/songs-loaded.png)
 
 ## Start it
@@ -61,7 +63,13 @@ are not included.
 python3 -m unittest discover -s tests
 ```
 
+## Credits
+
+- **[glebb](https://github.com/glebb)** made the original app,
+  [rocksmithconvert](https://github.com/glebb/rocksmithconvert). The conversion code here is ported from it.
+- **[0x0L](https://github.com/0x0L)** made [rocksmith](https://github.com/0x0L/rocksmith) (pyrocksmith), which the
+  original is based on.
+
 ## License
 
-GPL-3.0, like the original (`LICENSE`). The original builds on
-[0x0L/rocksmith](https://github.com/0x0L/rocksmith), under MIT (`Pyrocksmith-LICENSE`).
+GPL-3.0, like the original (`LICENSE`). pyrocksmith is under the MIT license (`Pyrocksmith-LICENSE`).
