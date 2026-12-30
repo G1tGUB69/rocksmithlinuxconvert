@@ -314,8 +314,12 @@ class Window(Gtk.Window):
             self.destroy()
 
     def _on_open(self, _button) -> None:
+        # The AppImage's own libraries must not reach the file manager.
+        context = Gio.AppLaunchContext()
+        for name in os.environ.get("RSCONVERT_BUNDLE_ENV", "").split():
+            context.unsetenv(name)
         try:
-            Gio.AppInfo.launch_default_for_uri(self._export_folder.as_uri(), None)
+            Gio.AppInfo.launch_default_for_uri(self._export_folder.as_uri(), context)
         except GLib.Error as error:
             self._message.set_text(f"Could not open the folder: {error.message}")
 

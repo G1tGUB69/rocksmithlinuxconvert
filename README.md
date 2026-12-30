@@ -9,6 +9,20 @@ Based on [rocksmithconvert](https://github.com/glebb/rocksmithconvert) by [glebb
 
 ## Start it
 
+### AppImage
+
+One file with everything inside, nothing to install. Allow it to run, then open it:
+
+```bash
+chmod +x rocksmithlinuxconvert-x86_64.AppImage
+./rocksmithlinuxconvert-x86_64.AppImage
+```
+
+It needs a 64-bit PC with a recent Linux (glibc 2.38 or later), such as Ubuntu 24.04, Pop!_OS 24.04, Debian 13 or
+Fedora 40. To make the file yourself, see [Build the AppImage](#build-the-appimage).
+
+### From the source
+
 From this folder:
 
 ```bash
@@ -48,7 +62,7 @@ sudo apt install python3-gi gir1.2-gtk-3.0 python3-cryptography
 python3 rocksmithlinuxconvert.py --to mac ~/Songs -o ~/Songs-Mac
 ```
 
-Use `--to pc` for the other direction. Without `-o` it asks for the export folder. `--flat` drops the subfolders and
+The AppImage takes the same options. Use `--to pc` for the other direction. Without `-o` it asks for the export folder. `--flat` drops the subfolders and
 `--overwrite` replaces existing files.
 
 ## Differences from the original
@@ -62,6 +76,18 @@ are not included.
 ```bash
 python3 -m unittest discover -s tests
 ```
+
+## Build the AppImage
+
+On Debian, Ubuntu or Pop!_OS, download `appimagetool-x86_64.AppImage` from
+[AppImage/appimagetool](https://github.com/AppImage/appimagetool/releases) and `runtime-x86_64` from
+[AppImage/type2-runtime](https://github.com/AppImage/type2-runtime/releases), then:
+
+```bash
+/usr/bin/python3 packaging/build-appimage.py --appimagetool appimagetool-x86_64.AppImage --runtime runtime-x86_64
+```
+
+The result goes to `dist/`. It carries Python, GTK and `cryptography`, taken from the system that builds it.
 
 ## Credits
 
