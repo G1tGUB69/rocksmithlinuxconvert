@@ -11,7 +11,9 @@ Based on [rocksmithconvert](https://github.com/glebb/rocksmithconvert) by [glebb
 
 ### AppImage
 
-One file with everything inside, nothing to install. Allow it to run, then open it:
+One file with everything inside, nothing to install. Download
+[rocksmithlinuxconvert-x86_64.AppImage](https://github.com/G1tGUB69/rocksmithlinuxconvert/raw/main/dist/rocksmithlinuxconvert-x86_64.AppImage),
+allow it to run, then open it:
 
 ```bash
 chmod +x rocksmithlinuxconvert-x86_64.AppImage
