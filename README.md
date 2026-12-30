@@ -1,0 +1,67 @@
+# Rocksmith PC / Mac Converter for Linux
+
+Converts Rocksmith 2014 songs between PC (`*_p.psarc`) and Mac (`*_m.psarc`), both ways.
+Your original files are never changed.
+
+![The window with a folder of songs added, ready to convert to Mac](docs/songs-loaded.png)
+
+## Start it
+
+From this folder:
+
+```bash
+python3 rocksmithlinuxconvert.py
+```
+
+To add it to your applications menu:
+
+```bash
+sh install-menu-entry.sh
+```
+
+It needs Python 3.8 or later, GTK 3 and `cryptography`. Most desktops already have them. If not, on
+Debian, Ubuntu or Pop!_OS:
+
+```bash
+sudo apt install python3-gi gir1.2-gtk-3.0 python3-cryptography
+```
+
+## Use it
+
+1. Pick **PC to Mac** or **Mac to PC**.
+2. Click **Add folder…** (subfolders are included) or **Add files…**, or drop them on the window.
+3. Click **Convert**. It asks for the export folder if you have not chosen one.
+
+![The same songs after converting, with the result shown next to each one](docs/converted.png)
+
+- Files already in the target format are listed but left alone.
+- **Keep subfolders** recreates the subfolders of an added folder. Untick it to put every song directly in the
+  export folder.
+- Songs already in the export folder are skipped, unless you tick **Replace files already in the export folder**.
+- In a folder, only names ending in `_p.psarc` or `_m.psarc` are picked up, so the game's own archives are ignored.
+
+## Command line
+
+```bash
+python3 rocksmithlinuxconvert.py --to mac ~/Songs -o ~/Songs-Mac
+```
+
+Use `--to pc` for the other direction. Without `-o` it asks for the export folder. `--flat` drops the subfolders and
+`--overwrite` replaces existing files.
+
+## Differences from the original
+
+This is a Linux rewrite of [glebb/rocksmithconvert](https://github.com/glebb/rocksmithconvert) 3.1.0. RS Extended
+Range packages (`_rsxr`) are supported as in the original. Renaming songs, changing the app ID and watching a folder
+are not included.
+
+## Tests
+
+```bash
+python3 -m unittest discover -s tests
+```
+
+## License
+
+GPL-3.0, like the original (`LICENSE`). The original builds on
+[0x0L/rocksmith](https://github.com/0x0L/rocksmith), under MIT (`Pyrocksmith-LICENSE`).
